@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KFC Date? ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffccd5, #fff0f3);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(180, 30, 50, .15);
+}
+
+.chicken {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #c41230;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    min-height: 55px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 15px 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#yes {
+    background: #c41230;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #eeeeee;
+    color: #444;
+    position: relative;
+}
+
+#success {
+    display: none;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="main">
+    <div class="chicken">🍗❤️</div>
+
+    <h1>Надтай KFC идэх үү?</h1>
+
+    <p>
+        Чамд нэг жижигхэн санал байна аа 🥺<br>
+        Хамтдаа KFC идэх үү?
+    </p>
+
+    <div class="buttons">
+        <button id="yes" onclick="accept()">ТИЙМ ❤️</button>
+        <button id="no">ҮГҮЙ 😭</button>
+    </div>
+</div>
+
+<div class="card" id="success">
+    <div class="chicken">🥰🍗</div>
+    <h1>YAY!!! ❤️</h1>
+    <p>
+        Зөв хариулт сонголоо! 😂<br>
+        Тэгвэл KFC date-аа товлоцгооё! 🍗<br><br>
+        Чамайг хүлээж байна ❤️
+    </p>
+</div>
+
+<script>
+const no = document.getElementById("no");
+
+function moveNo() {
+    const maxX = window.innerWidth - no.offsetWidth - 30;
+    const maxY = window.innerHeight - no.offsetHeight - 30;
+
+    no.style.position = "fixed";
+    no.style.left = Math.max(10, Math.random() * maxX) + "px";
+    no.style.top = Math.max(10, Math.random() * maxY) + "px";
+}
+
+no.addEventListener("mouseenter", moveNo);
+no.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+});
+
+function accept() {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("success").style.display = "block";
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
