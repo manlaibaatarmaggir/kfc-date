@@ -4,172 +4,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KFC Date? ❤️</title>
+<title>A Little Question ♡</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #ffccd5, #fff0f3);
-    font-family: Arial, sans-serif;
-    overflow: hidden;
-    padding: 20px;
+  min-height: 100vh;
+  background: #F8F6F2;
+  color: #292725;
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+
+.top {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #A49B91;
+  margin-bottom: 38px;
 }
 
 .card {
-    background: white;
-    width: 100%;
-    max-width: 420px;
-    padding: 35px 25px;
-    border-radius: 25px;
-    text-align: center;
-    box-shadow: 0 10px 40px rgba(180, 30, 50, .15);
+  background: #FFFFFF;
+  border: 1px solid #EEEAE4;
+  border-radius: 24px;
+  padding: 42px 27px;
+  box-shadow: 0 15px 50px rgba(50,40,30,.04);
+  animation: appear .6s ease;
 }
 
-.chicken {
-    font-size: 75px;
-    margin-bottom: 15px;
+.number {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #B68C91;
+  background: #F8ECEC;
+  padding: 9px 16px;
+  border-radius: 30px;
+  margin-bottom: 25px;
 }
 
 h1 {
-    color: #c41230;
-    font-size: 30px;
-    margin-bottom: 15px;
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  line-height: 1.35;
+  font-weight: 600;
+  margin-bottom: 14px;
 }
 
-p {
-    color: #555;
-    font-size: 17px;
-    line-height: 1.6;
-    margin-bottom: 25px;
+.description {
+  color: #99918A;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 30px;
 }
 
-.buttons {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    position: relative;
-    min-height: 55px;
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-button {
-    border: none;
-    border-radius: 30px;
-    padding: 15px 30px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s;
+.option {
+  background: #F8F6F2;
+  border: 1px solid #EEEAE4;
+  padding: 17px;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #292725;
+  cursor: pointer;
+  transition: .25s;
 }
 
-#yes {
-    background: #c41230;
-    color: white;
+.option:hover {
+  background: #F4E5E6;
+  border-color: #DDBFC2;
+  transform: translateY(-2px);
 }
 
-#yes:hover {
-    transform: scale(1.1);
+.option:active {
+  transform: scale(.97);
 }
 
-#no {
-    background: #eeeeee;
-    color: #444;
-    position: relative;
+.feedback {
+  margin-top: 22px;
+  padding: 16px;
+  background: #F8ECEC;
+  color: #98666B;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  animation: appear .4s ease;
 }
 
-#success {
-    display: none;
+.next {
+  margin-top: 18px;
+  width: 100%;
+  background: #292725;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 17px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.next:hover {
+  background: #514541;
+  transform: translateY(-2px);
+}
+
+.emoji {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.invite {
+  display: none;
+}
+
+.invite h1 {
+  font-size: 34px;
+}
+
+.invite .description {
+  margin-bottom: 28px;
+}
+
+.invite-buttons {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  min-height: 55px;
+  justify-content: center;
+}
+
+.yes, .no {
+  padding: 15px 27px;
+  border-radius: 12px;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yes {
+  background: #292725;
+  color: white;
+}
+
+.no {
+  background: #F4E5E6;
+  color: #815C61;
+}
+
+.yay {
+  display: none;
+}
+
+.yay h1 {
+  color: #A66D75;
+}
+
+.footer {
+  margin-top: 28px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #B2AAA1;
 }
 
 .heart {
-    position: fixed;
-    bottom: -30px;
-    animation: float 5s linear forwards;
-    pointer-events: none;
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: float 4s linear forwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes float {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="card" id="main">
-    <div class="chicken">🍗❤️</div>
+<div class="container">
 
-    <h1>Надтай KFC идэх үү?</h1>
+  <div class="top">A LITTLE SOMETHING ♡</div>
 
-    <p>
-        Чамд нэг жижигхэн санал байна аа 🥺<br>
-        Хамтдаа KFC идэх үү?
+  <!-- QUESTION -->
+  <div class="card" id="quiz">
+
+    <div class="number">QUESTION 01</div>
+
+    <h1>Carrefour-ийн зөв дуудлага юу вэ?</h1>
+
+    <p class="description">
+      За нэг жижигхэн асуулт байна аа...<br>
+      Зөв хариултыг нь сонгоорой 👀
     </p>
 
-    <div class="buttons">
-        <button id="yes" onclick="accept()">ТИЙМ ❤️</button>
-        <button id="no">ҮГҮЙ 😭</button>
+    <div class="options">
+
+      <button class="option" onclick="answer(false)">
+        Карре Фурр
+      </button>
+
+      <button class="option" onclick="answer(true)">
+        Карфур
+      </button>
+
     </div>
-</div>
 
-<div class="card" id="success">
-    <div class="chicken">🥰🍗</div>
-    <h1>YAY!!! ❤️</h1>
-    <p>
-        Зөв хариулт сонголоо! 😂<br>
-        Тэгвэл KFC date-аа товлоцгооё! 🍗<br><br>
-        Чамайг хүлээж байна ❤️
+    <div id="feedback"></div>
+
+    <button class="next" id="continue"
+      style="display:none" onclick="showInvite()">
+      Үргэлжлүүлэх →
+    </button>
+
+  </div>
+
+  <!-- INVITATION -->
+  <div class="card invite" id="invitation">
+
+    <div class="emoji">🍗♡</div>
+
+    <div class="number">ONE MORE QUESTION</div>
+
+    <h1>Тэгвэл өнөөдөр надтай хамт KFC идэх үү?</h1>
+
+    <p class="description">
+      Жаахан хоол идээд, хамтдаа цагийг гоё өнгөрөөе 🥹
     </p>
+
+    <div class="invite-buttons">
+      <button class="yes" onclick="accept()">
+        ТИЙМ ❤️
+      </button>
+
+      <button class="no" id="no">
+        ҮГҮЙ 😭
+      </button>
+    </div>
+
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="card yay" id="success">
+
+    <div class="emoji">🥰</div>
+
+    <div class="number">DATE CONFIRMED</div>
+
+    <h1>YAY! ❤️</h1>
+
+    <p class="description">
+      Тэгье гэж хэлнэ гэдгийг чинь мэдэж байсан юм аа! 🤭
+      <br><br>
+      Өнөөдөр KFC дээр уулзацгаая! 🍗
+    </p>
+
+    <div style="font-size:13px;color:#B68C91;">
+      Made with love ♡
+    </div>
+
+  </div>
+
+  <div class="footer">A SMALL INVITATION FOR YOU</div>
+
 </div>
 
 <script>
+
+function answer(correct) {
+
+  const feedback = document.getElementById("feedback");
+
+  if (correct) {
+    feedback.innerHTML =
+      '<div class="feedback">ЗӨВ БАЙНА! ❤️ Чи мэддэг юм байна шүү!</div>';
+  } else {
+    feedback.innerHTML =
+      '<div class="feedback">Заза, чи өөрийнхөө дуудлагаар дууд2 😂❤️</div>';
+  }
+
+  document.getElementById("continue").style.display = "block";
+
+  document.querySelectorAll(".option").forEach(btn => {
+    btn.disabled = true;
+    btn.style.opacity = ".65";
+    btn.style.cursor = "default";
+  });
+}
+
+function showInvite() {
+
+  document.getElementById("quiz").style.display = "none";
+
+  const invitation = document.getElementById("invitation");
+  invitation.style.display = "block";
+  invitation.style.animation = "appear .6s ease";
+}
+
 const no = document.getElementById("no");
 
 function moveNo() {
-    const maxX = window.innerWidth - no.offsetWidth - 30;
-    const maxY = window.innerHeight - no.offsetHeight - 30;
 
-    no.style.position = "fixed";
-    no.style.left = Math.max(10, Math.random() * maxX) + "px";
-    no.style.top = Math.max(10, Math.random() * maxY) + "px";
+  const maxX = window.innerWidth - no.offsetWidth - 20;
+  const maxY = window.innerHeight - no.offsetHeight - 20;
+
+  no.style.position = "fixed";
+  no.style.zIndex = "100";
+  no.style.left = Math.max(10, Math.random() * maxX) + "px";
+  no.style.top = Math.max(10, Math.random() * maxY) + "px";
 }
 
 no.addEventListener("mouseenter", moveNo);
+
 no.addEventListener("touchstart", function(e) {
-    e.preventDefault();
-    moveNo();
+  e.preventDefault();
+  moveNo();
 });
 
 function accept() {
-    document.getElementById("main").style.display = "none";
-    document.getElementById("success").style.display = "block";
 
-    for (let i = 0; i < 35; i++) {
-        setTimeout(createHeart, i * 100);
-    }
+  document.getElementById("invitation").style.display = "none";
+
+  const success = document.getElementById("success");
+  success.style.display = "block";
+  success.style.animation = "appear .6s ease";
+
+  for (let i = 0; i < 35; i++) {
+    setTimeout(createHeart, i * 100);
+  }
 }
 
 function createHeart() {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "❤️";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (20 + Math.random() * 25) + "px";
-    document.body.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 5000);
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = "♡";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (20 + Math.random() * 25) + "px";
+  heart.style.color = "#C98D96";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 4000);
 }
+
 </script>
 
 </body>
